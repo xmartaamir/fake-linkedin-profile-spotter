@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fake LinkedIn Profile Spotter — Report</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #04081a; color: #e8f4ff; font-family: 'Segoe UI', Arial, Helvetica, sans-serif; padding: 32px 20px 48px; }
+.wrap { max-width: 860px; margin: 0 auto; }
+.kicker { color: #00e5ff; letter-spacing: 4px; font-size: 13px; font-weight: 700; text-align: center; }
+h1 { font-size: 30px; letter-spacing: 2px; margin: 8px 0 4px; text-align: center; }
+.sub { color: #8fb8d8; font-size: 14px; text-align: center; }
+.score-box { text-align: center; margin: 30px 0 10px; }
+.score { font-size: 84px; font-weight: 800; line-height: 1; }
+.score small { font-size: 34px; color: #8fb8d8; }
+.verdict { display: inline-block; margin-top: 14px; padding: 8px 22px; border-radius: 24px; font-size: 18px; font-weight: 800; letter-spacing: 2px; }
+.v-low { background: rgba(46,213,115,.18); color: #7dedab; border: 1px solid #2ed573; }
+.v-medium { background: rgba(255,211,42,.14); color: #ffe27a; border: 1px solid #ffd32a; }
+.v-high { background: rgba(255,77,109,.16); color: #ff8ba0; border: 1px solid #ff4d6d; }
+.advice { text-align: center; color: #cfe6ff; margin-top: 10px; font-size: 15px; }
+.s-low .score { color: #2ed573; text-shadow: 0 0 24px rgba(46,213,115,.5); }
+.s-medium .score { color: #ffd32a; text-shadow: 0 0 24px rgba(255,211,42,.5); }
+.s-high .score { color: #ff4d6d; text-shadow: 0 0 24px rgba(255,77,109,.5); }
+.section { margin-top: 30px; }
+.section h2 { font-size: 17px; letter-spacing: 1px; margin-bottom: 12px; color: #bfe9ff; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; color: #8fb8d8; font-size: 12px; letter-spacing: 1px; padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.14); }
+td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.07); vertical-align: top; }
+.pts { font-weight: 800; white-space: nowrap; }
+.p-neg { color: #ff8ba0; }
+ul.clean { list-style: none; }
+ul.clean li { padding: 8px 0 8px 26px; position: relative; border-bottom: 1px solid rgba(255,255,255,.07); }
+ul.clean li:before { content: "\2713"; position: absolute; left: 4px; color: #2ed573; font-weight: 800; }
+.meta { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); border-radius: 12px; padding: 16px 18px; margin-top: 26px; font-size: 14px; line-height: 1.8; }
+.meta b { color: #bfe9ff; }
+.footer { margin-top: 34px; text-align: center; color: #6d8aa5; font-size: 13px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">CYBERSECURITY PROJECT // CONTAINER</div>
+  <h1>FAKE LINKEDIN PROFILE SPOTTER</h1>
+  <div class="sub">Alex Carter — Hiring Manager, UK — Crypto Recruiter &nbsp;•&nbsp; Generated 2026-12-05</div>
+  <div class="score-box s-high">
+    <div class="score">23<small>/100</small></div>
+    <div><span class="verdict v-high">HIGH RISK</span></div>
+    <div class="advice">likely fake / scam — do not share personal info or money</div>
+  </div>
+  <div class="section">
+    <h2>Red flags (5) — why each one fired</h2>
+    <table>
+      <tr><th>SIGNAL</th><th>POINTS</th><th>WHY IT FIRED</th></tr>
+      <tr><td>Account age</td><td class="pts p-neg">-25</td><td>Account is only 1 month(s) old - real recruiters usually have accounts that are years old</td></tr>
+      <tr><td>Job offer in first message</td><td class="pts p-neg">-20</td><td>Sent a job offer in the very first message - real recruiters introduce themselves first</td></tr>
+      <tr><td>Recent activity</td><td class="pts p-neg">-12</td><td>No posts or comments in the last 90 days - a real professional usually leaves some trace</td></tr>
+      <tr><td>Profile photo</td><td class="pts p-neg">-10</td><td>No real profile photo - fake profiles often use no photo, a stock photo, or a stolen one</td></tr>
+      <tr><td>Name</td><td class="pts p-neg">-10</td><td>Name looks generic, fake, or mismatched with the claimed role - judge this yourself from the profile</td></tr>
+    </table>
+  </div>
+  <div class="section">
+    <h2>Clean signals (3)</h2>
+    <ul class="clean"><li>Healthy number of connections</li><li>Profile is complete (headline, About, experience)</li><li>Has recommendations / endorsements</li></ul>
+  </div>
+  <div class="meta">
+    <b>Profile signals checked:</b> account age 1 months &nbsp;•&nbsp; real photo: no &nbsp;•&nbsp; posts in last 90 days: 0 &nbsp;•&nbsp; connections: 512 &nbsp;•&nbsp; job offer in first message: yes &nbsp;•&nbsp; experience entries: 2 &nbsp;•&nbsp; recommendations: yes &nbsp;•&nbsp; generic name: yes
+  </div>
+  <div class="footer">
+    A trust score is a warning, not proof. Verify the person through a second channel before trusting them.<br>
+    This tool uses only public signals you type in yourself — no scraping, no login, no private data.<br>
+    Fictional example — the demo profile from the LinkedIn container image. Expected: 23/100 HIGH RISK, 5 red flags.
+  </div>
+</div>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fake LinkedIn Profile Spotter — Report</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #04081a; color: #e8f4ff; font-family: 'Segoe UI', Arial, Helvetica, sans-serif; padding: 32px 20px 48px; }
+.wrap { max-width: 860px; margin: 0 auto; }
+.kicker { color: #00e5ff; letter-spacing: 4px; font-size: 13px; font-weight: 700; text-align: center; }
+h1 { font-size: 30px; letter-spacing: 2px; margin: 8px 0 4px; text-align: center; }
+.sub { color: #8fb8d8; font-size: 14px; text-align: center; }
+.score-box { text-align: center; margin: 30px 0 10px; }
+.score { font-size: 84px; font-weight: 800; line-height: 1; }
+.score small { font-size: 34px; color: #8fb8d8; }
+.verdict { display: inline-block; margin-top: 14px; padding: 8px 22px; border-radius: 24px; font-size: 18px; font-weight: 800; letter-spacing: 2px; }
+.v-low { background: rgba(46,213,115,.18); color: #7dedab; border: 1px solid #2ed573; }
+.v-medium { background: rgba(255,211,42,.14); color: #ffe27a; border: 1px solid #ffd32a; }
+.v-high { background: rgba(255,77,109,.16); color: #ff8ba0; border: 1px solid #ff4d6d; }
+.advice { text-align: center; color: #cfe6ff; margin-top: 10px; font-size: 15px; }
+.s-low .score { color: #2ed573; text-shadow: 0 0 24px rgba(46,213,115,.5); }
+.s-medium .score { color: #ffd32a; text-shadow: 0 0 24px rgba(255,211,42,.5); }
+.s-high .score { color: #ff4d6d; text-shadow: 0 0 24px rgba(255,77,109,.5); }
+.section { margin-top: 30px; }
+.section h2 { font-size: 17px; letter-spacing: 1px; margin-bottom: 12px; color: #bfe9ff; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; color: #8fb8d8; font-size: 12px; letter-spacing: 1px; padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.14); }
+td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.07); vertical-align: top; }
+.pts { font-weight: 800; white-space: nowrap; }
+.p-neg { color: #ff8ba0; }
+ul.clean { list-style: none; }
+ul.clean li { padding: 8px 0 8px 26px; position: relative; border-bottom: 1px solid rgba(255,255,255,.07); }
+ul.clean li:before { content: "\2713"; position: absolute; left: 4px; color: #2ed573; font-weight: 800; }
+.meta { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); border-radius: 12px; padding: 16px 18px; margin-top: 26px; font-size: 14px; line-height: 1.8; }
+.meta b { color: #bfe9ff; }
+.footer { margin-top: 34px; text-align: center; color: #6d8aa5; font-size: 13px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">CYBERSECURITY PROJECT // CONTAINER</div>
+  <h1>FAKE LINKEDIN PROFILE SPOTTER</h1>
+  <div class="sub">Sara Ahmed — Data Analyst | Python &amp; SQL &nbsp;•&nbsp; Generated 2026-12-05</div>
+  <div class="score-box s-low">
+    <div class="score">96<small>/100</small></div>
+    <div><span class="verdict v-low">LOW RISK</span></div>
+    <div class="advice">looks genuine — but stay alert, no score is a guarantee</div>
+  </div>
+  <div class="section">
+    <h2>Red flags (1) — why each one fired</h2>
+    <table>
+      <tr><th>SIGNAL</th><th>POINTS</th><th>WHY IT FIRED</th></tr>
+      <tr><td>Connections</td><td class="pts p-neg">-4</td><td>Only 180 connections - a little low for an established profile</td></tr>
+    </table>
+  </div>
+  <div class="section">
+    <h2>Clean signals (7)</h2>
+    <ul class="clean"><li>Account is old enough to be believable</li><li>Has a real profile photo</li><li>Active recently - posts/comments in the last 90 days</li><li>No job offer pushed in the first message</li><li>Profile is complete (headline, About, experience)</li><li>Has recommendations / endorsements</li><li>Name looks genuine for the claimed role</li></ul>
+  </div>
+  <div class="meta">
+    <b>Profile signals checked:</b> account age 36 months &nbsp;•&nbsp; real photo: yes &nbsp;•&nbsp; posts in last 90 days: 5 &nbsp;•&nbsp; connections: 180 &nbsp;•&nbsp; job offer in first message: no &nbsp;•&nbsp; experience entries: 3 &nbsp;•&nbsp; recommendations: yes &nbsp;•&nbsp; generic name: no
+  </div>
+  <div class="footer">
+    A trust score is a warning, not proof. Verify the person through a second channel before trusting them.<br>
+    This tool uses only public signals you type in yourself — no scraping, no login, no private data.<br>
+    Fictional example — a genuine-looking profile. Expected: 96/100 LOW RISK, 1 small flag (connections under 200).
+  </div>
+</div>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fake LinkedIn Profile Spotter — Report</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #04081a; color: #e8f4ff; font-family: 'Segoe UI', Arial, Helvetica, sans-serif; padding: 32px 20px 48px; }
+.wrap { max-width: 860px; margin: 0 auto; }
+.kicker { color: #00e5ff; letter-spacing: 4px; font-size: 13px; font-weight: 700; text-align: center; }
+h1 { font-size: 30px; letter-spacing: 2px; margin: 8px 0 4px; text-align: center; }
+.sub { color: #8fb8d8; font-size: 14px; text-align: center; }
+.score-box { text-align: center; margin: 30px 0 10px; }
+.score { font-size: 84px; font-weight: 800; line-height: 1; }
+.score small { font-size: 34px; color: #8fb8d8; }
+.verdict { display: inline-block; margin-top: 14px; padding: 8px 22px; border-radius: 24px; font-size: 18px; font-weight: 800; letter-spacing: 2px; }
+.v-low { background: rgba(46,213,115,.18); color: #7dedab; border: 1px solid #2ed573; }
+.v-medium { background: rgba(255,211,42,.14); color: #ffe27a; border: 1px solid #ffd32a; }
+.v-high { background: rgba(255,77,109,.16); color: #ff8ba0; border: 1px solid #ff4d6d; }
+.advice { text-align: center; color: #cfe6ff; margin-top: 10px; font-size: 15px; }
+.s-low .score { color: #2ed573; text-shadow: 0 0 24px rgba(46,213,115,.5); }
+.s-medium .score { color: #ffd32a; text-shadow: 0 0 24px rgba(255,211,42,.5); }
+.s-high .score { color: #ff4d6d; text-shadow: 0 0 24px rgba(255,77,109,.5); }
+.section { margin-top: 30px; }
+.section h2 { font-size: 17px; letter-spacing: 1px; margin-bottom: 12px; color: #bfe9ff; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; color: #8fb8d8; font-size: 12px; letter-spacing: 1px; padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.14); }
+td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.07); vertical-align: top; }
+.pts { font-weight: 800; white-space: nowrap; }
+.p-neg { color: #ff8ba0; }
+ul.clean { list-style: none; }
+ul.clean li { padding: 8px 0 8px 26px; position: relative; border-bottom: 1px solid rgba(255,255,255,.07); }
+ul.clean li:before { content: "\2713"; position: absolute; left: 4px; color: #2ed573; font-weight: 800; }
+.meta { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); border-radius: 12px; padding: 16px 18px; margin-top: 26px; font-size: 14px; line-height: 1.8; }
+.meta b { color: #bfe9ff; }
+.footer { margin-top: 34px; text-align: center; color: #6d8aa5; font-size: 13px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">CYBERSECURITY PROJECT // CONTAINER</div>
+  <h1>FAKE LINKEDIN PROFILE SPOTTER</h1>
+  <div class="sub">Alex Morgan — Crypto Trader &amp; Investment Advisor &nbsp;•&nbsp; Generated 2026-12-05</div>
+  <div class="score-box s-medium">
+    <div class="score">67<small>/100</small></div>
+    <div><span class="verdict v-medium">MEDIUM RISK</span></div>
+    <div class="advice">be careful — verify this person before trusting them</div>
+  </div>
+  <div class="section">
+    <h2>Red flags (5) — why each one fired</h2>
+    <table>
+      <tr><th>SIGNAL</th><th>POINTS</th><th>WHY IT FIRED</th></tr>
+      <tr><td>Account age</td><td class="pts p-neg">-12</td><td>Account is only 8 months old - still very new</td></tr>
+      <tr><td>Recent activity</td><td class="pts p-neg">-6</td><td>Only 1 post(s)/comment(s) in the last 90 days - very quiet for a real profile</td></tr>
+      <tr><td>Profile completeness</td><td class="pts p-neg">-6</td><td>Profile is incomplete - missing: About section</td></tr>
+      <tr><td>Recommendations</td><td class="pts p-neg">-5</td><td>No recommendations or endorsements at all - real profiles usually have at least one</td></tr>
+      <tr><td>Connections</td><td class="pts p-neg">-4</td><td>Only 90 connections - a little low for an established profile</td></tr>
+    </table>
+  </div>
+  <div class="section">
+    <h2>Clean signals (3)</h2>
+    <ul class="clean"><li>Has a real profile photo</li><li>No job offer pushed in the first message</li><li>Name looks genuine for the claimed role</li></ul>
+  </div>
+  <div class="meta">
+    <b>Profile signals checked:</b> account age 8 months &nbsp;•&nbsp; real photo: yes &nbsp;•&nbsp; posts in last 90 days: 1 &nbsp;•&nbsp; connections: 90 &nbsp;•&nbsp; job offer in first message: no &nbsp;•&nbsp; experience entries: 1 &nbsp;•&nbsp; recommendations: no &nbsp;•&nbsp; generic name: no
+  </div>
+  <div class="footer">
+    A trust score is a warning, not proof. Verify the person through a second channel before trusting them.<br>
+    This tool uses only public signals you type in yourself — no scraping, no login, no private data.<br>
+    Fictional example — a borderline profile. Expected: 67/100 MEDIUM RISK, 5 red flags.
+  </div>
+</div>
+</body>
+</html>
