@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fake LinkedIn Profile Spotter — Live Checker</title>
+<meta name="description" content="Paste a LinkedIn profile's public signals and get a trust score with red flags. No scraping, no login. Built by Aamir Khan.">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #04081a; color: #e8f4ff; font-family: 'Segoe UI', Arial, Helvetica, sans-serif; padding: 32px 16px 48px; }
+.wrap { max-width: 860px; margin: 0 auto; }
+.kicker { color: #00e5ff; letter-spacing: 4px; font-size: 13px; font-weight: 700; text-align: center; }
+h1 { font-size: 30px; letter-spacing: 2px; margin: 8px 0 4px; text-align: center; }
+.sub { color: #8fb8d8; font-size: 14px; text-align: center; line-height: 1.6; }
+.card { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 22px; margin-top: 26px; }
+.card h2 { font-size: 17px; letter-spacing: 1px; margin-bottom: 16px; color: #bfe9ff; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+label { display: block; font-size: 13px; color: #8fb8d8; margin-bottom: 6px; }
+input[type=text], input[type=number], select { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.18); background: #0a1230; color: #e8f4ff; font-size: 15px; }
+.checks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; margin-top: 16px; }
+@media (max-width: 620px) { .checks { grid-template-columns: 1fr; } }
+.checks label { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: #cfe6ff; cursor: pointer; margin: 0; }
+.checks input { width: 18px; height: 18px; margin-top: 1px; accent-color: #00e5ff; flex: none; }
+.btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+button { border: 0; border-radius: 12px; padding: 14px 22px; font-size: 16px; font-weight: 800; letter-spacing: 1px; cursor: pointer; }
+.primary { background: #00e5ff; color: #04222b; flex: 1; min-width: 200px; }
+.ghost { background: transparent; color: #8fb8d8; border: 1px solid rgba(255,255,255,.25); }
+.score-box { text-align: center; margin: 8px 0 4px; }
+.score { font-size: 84px; font-weight: 800; line-height: 1; }
+.score small { font-size: 34px; color: #8fb8d8; }
+.verdict { display: inline-block; margin-top: 14px; padding: 8px 22px; border-radius: 24px; font-size: 18px; font-weight: 800; letter-spacing: 2px; }
+.v-low { background: rgba(46,213,115,.18); color: #7dedab; border: 1px solid #2ed573; }
+.v-medium { background: rgba(255,211,42,.14); color: #ffe27a; border: 1px solid #ffd32a; }
+.v-high { background: rgba(255,77,109,.16); color: #ff8ba0; border: 1px solid #ff4d6d; }
+.advice { text-align: center; color: #cfe6ff; margin-top: 10px; font-size: 15px; }
+.s-low .score { color: #2ed573; text-shadow: 0 0 24px rgba(46,213,115,.5); }
+.s-medium .score { color: #ffd32a; text-shadow: 0 0 24px rgba(255,211,42,.5); }
+.s-high .score { color: #ff4d6d; text-shadow: 0 0 24px rgba(255,77,109,.5); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; color: #8fb8d8; font-size: 12px; letter-spacing: 1px; padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.14); }
+td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.07); vertical-align: top; }
+.pts { font-weight: 800; white-space: nowrap; color: #ff8ba0; }
+ul.clean { list-style: none; }
+ul.clean li { padding: 8px 0 8px 26px; position: relative; border-bottom: 1px solid rgba(255,255,255,.07); font-size: 14px; }
+ul.clean li:before { content: "\2713"; position: absolute; left: 4px; color: #2ed573; font-weight: 800; }
+.footer { margin-top: 30px; text-align: center; color: #6d8aa5; font-size: 13px; line-height: 1.8; }
+.footer a { color: #00e5ff; }
+.hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">CYBERSECURITY PROJECT // LIVE TOOL</div>
+  <h1>FAKE LINKEDIN PROFILE SPOTTER</h1>
+  <div class="sub">Type in what anyone can see on a public LinkedIn profile.<br>Get a trust score and the red flags behind it. No scraping, no login, nothing leaves your browser.</div>
+
+  <div class="card">
+    <h2>1. Profile signals</h2>
+    <div class="grid">
+      <div><label for="name">Profile name (as shown)</label><input type="text" id="name" placeholder="e.g. Alex Carter"></div>
+      <div><label for="headline">Headline / role (as shown)</label><input type="text" id="headline" placeholder="e.g. Hiring Manager, UK"></div>
+      <div><label for="age">Account age (months)</label><input type="number" id="age" min="0" value="12"></div>
+      <div><label for="posts">Posts / comments in last 90 days</label><input type="number" id="posts" min="0" value="0"></div>
+      <div><label for="connections">Connections count</label><input type="number" id="connections" min="0" value="100"></div>
+      <div><label for="exp">Experience entries</label><input type="number" id="exp" min="0" value="1"></div>
+    </div>
+    <div class="checks">
+      <label><input type="checkbox" id="photo" checked> Has a real profile photo</label>
+      <label><input type="checkbox" id="offer"> Sent a job offer in the FIRST message</label>
+      <label><input type="checkbox" id="hasHeadline" checked> Profile has a headline</label>
+      <label><input type="checkbox" id="hasAbout" checked> Profile has an About section</label>
+      <label><input type="checkbox" id="recs"> Has recommendations / endorsements</label>
+      <label><input type="checkbox" id="generic"> Name looks generic, fake, or mismatched</label>
+    </div>
+    <div class="btns">
+      <button class="primary" id="checkBtn" type="button">CHECK TRUST SCORE</button>
+      <button class="ghost" id="demoBtn" type="button">Try the demo profile</button>
+    </div>
+  </div>
+
+  <div class="card hidden" id="result">
+    <h2>2. Result <span id="who" style="color:#8fb8d8;font-weight:400"></span></h2>
+    <div class="score-box" id="scoreBox">
+      <div class="score"><span id="scoreNum">0</span><small>/100</small></div>
+      <div><span class="verdict" id="verdict"></span></div>
+      <div class="advice" id="advice"></div>
+    </div>
+    <h2 style="margin-top:26px">Red flags (<span id="flagCount">0</span>) — why each one fired</h2>
+    <table><tr><th>SIGNAL</th><th>POINTS</th><th>WHY IT FIRED</th></tr><tbody id="flagRows"></tbody></table>
+    <h2 style="margin-top:26px">Clean signals (<span id="cleanCount">0</span>)</h2>
+    <ul class="clean" id="cleanList"></ul>
+  </div>
+
+  <div class="footer">
+    A trust score is a warning, not proof. Verify the person through a second channel before trusting them.<br>
+    Built by <b>Aamir Khan</b> — cybersecurity student. Code: <a href="https://github.com/xmartaamir/fake-linkedin-profile-spotter">github.com/xmartaamir/fake-linkedin-profile-spotter</a>
+  </div>
+</div>
+
+<script>
+// Same scoring rules as spotter.py: start at 100, subtract per red flag.
+// 70-100 LOW RISK | 40-69 MEDIUM RISK | 0-39 HIGH RISK
+function scoreProfile(p) {
+  var flags = [];
+  function flag(signal, points, detail) { flags.push({signal: signal, points: points, detail: detail}); }
+  if (p.age < 3) flag("Account age", -25, "Account is only " + p.age + " month(s) old - real recruiters usually have accounts that are years old");
+  else if (p.age < 12) flag("Account age", -12, "Account is only " + p.age + " months old - still very new");
+  else if (p.age < 24) flag("Account age", -5, "Account is " + p.age + " months old - less than 2 years");
+  if (!p.photo) flag("Profile photo", -10, "No real profile photo - fake profiles often use no photo, a stock photo, or a stolen one");
+  if (p.posts === 0) flag("Recent activity", -12, "No posts or comments in the last 90 days - a real professional usually leaves some trace");
+  else if (p.posts <= 2) flag("Recent activity", -6, "Only " + p.posts + " post(s)/comment(s) in the last 90 days - very quiet for a real profile");
+  if (p.connections < 50) flag("Connections", -8, "Only " + p.connections + " connections - very few for someone claiming to be a recruiter or professional");
+  else if (p.connections < 200) flag("Connections", -4, "Only " + p.connections + " connections - a little low for an established profile");
+  else if (p.connections < 500) flag("Connections", -2, p.connections + " connections - under 500, a small warning sign");
+  if (p.offer) flag("Job offer in first message", -20, "Sent a job offer in the very first message - real recruiters introduce themselves first");
+  var missing = [];
+  if (!p.hasHeadline) missing.push("headline");
+  if (!p.hasAbout) missing.push("About section");
+  if (p.exp === 0) missing.push("experience entries");
+  if (missing.length >= 2) flag("Profile completeness", -12, "Profile is mostly empty - missing: " + missing.join(", "));
+  else if (missing.length === 1) flag("Profile completeness", -6, "Profile is incomplete - missing: " + missing[0]);
+  if (!p.recs) flag("Recommendations", -5, "No recommendations or endorsements at all - real profiles usually have at least one");
+  if (p.generic) flag("Name", -10, "Name looks generic, fake, or mismatched with the claimed role - judge this yourself from the profile");
+
+  var cleanLabels = {
+    "Account age": "Account is old enough to be believable",
+    "Profile photo": "Has a real profile photo",
+    "Recent activity": "Active recently - posts/comments in the last 90 days",
+    "Connections": "Healthy number of connections",
+    "Job offer in first message": "No job offer pushed in the first message",
+    "Profile completeness": "Profile is complete (headline, About, experience)",
+    "Recommendations": "Has recommendations / endorsements",
+    "Name": "Name looks genuine for the claimed role"
+  };
+  var fired = {};
+  var total = 100;
+  flags.forEach(function(f) { fired[f.signal] = true; total += f.points; });
+  var clean = Object.keys(cleanLabels).filter(function(s) { return !fired[s]; }).map(function(s) { return cleanLabels[s]; });
+  var score = Math.max(0, total);
+  var verdict, advice;
+  if (score >= 70) { verdict = "LOW RISK"; advice = "looks genuine — but stay alert, no score is a guarantee"; }
+  else if (score >= 40) { verdict = "MEDIUM RISK"; advice = "be careful — verify this person before trusting them"; }
+  else { verdict = "HIGH RISK"; advice = "likely fake / scam — do not share personal info or money"; }
+  return { score: score, verdict: verdict, advice: advice, flags: flags, clean: clean };
+}
+
+function esc(s) { return String(s).replace(/[&<>"']/g, function(c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function num(id) { var v = parseInt(document.getElementById(id).value, 10); return isNaN(v) || v < 0 ? 0 : v; }
+function chk(id) { return document.getElementById(id).checked; }
+
+function run() {
+  var p = {
+    name: document.getElementById("name").value.trim(),
+    headline: document.getElementById("headline").value.trim(),
+    age: num("age"), posts: num("posts"), connections: num("connections"), exp: num("exp"),
+    photo: chk("photo"), offer: chk("offer"), hasHeadline: chk("hasHeadline"),
+    hasAbout: chk("hasAbout"), recs: chk("recs"), generic: chk("generic")
+  };
+  var r = scoreProfile(p);
+  var cls = r.verdict === "LOW RISK" ? "low" : (r.verdict === "MEDIUM RISK" ? "medium" : "high");
+  document.getElementById("who").textContent = p.name ? "— " + p.name + (p.headline ? " · " + p.headline : "") : "";
+  document.getElementById("scoreBox").className = "score-box s-" + cls;
+  document.getElementById("scoreNum").textContent = r.score;
+  var v = document.getElementById("verdict");
+  v.textContent = r.verdict; v.className = "verdict v-" + cls;
+  document.getElementById("advice").textContent = r.advice;
+  document.getElementById("flagCount").textContent = r.flags.length;
+  document.getElementById("cleanCount").textContent = r.clean.length;
+  var rows = r.flags.slice().sort(function(a,b){ return a.points - b.points; }).map(function(f) {
+    return "<tr><td>" + esc(f.signal) + "</td><td class='pts'>" + f.points + "</td><td>" + esc(f.detail) + "</td></tr>";
+  }).join("");
+  document.getElementById("flagRows").innerHTML = rows || "<tr><td colspan='3'>No red flags.</td></tr>";
+  document.getElementById("cleanList").innerHTML = r.clean.map(function(c){ return "<li>" + esc(c) + "</li>"; }).join("") || "<li>None.</li>";
+  var res = document.getElementById("result");
+  res.classList.remove("hidden");
+  res.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+document.getElementById("checkBtn").addEventListener("click", run);
+document.getElementById("demoBtn").addEventListener("click", function() {
+  // Fictional demo profile from spotter.py — scores 23/100 HIGH RISK, 5 red flags.
+  document.getElementById("name").value = "Alex Carter";
+  document.getElementById("headline").value = "Hiring Manager, UK — Crypto Recruiter";
+  document.getElementById("age").value = 1;
+  document.getElementById("posts").value = 0;
+  document.getElementById("connections").value = 512;
+  document.getElementById("exp").value = 2;
+  document.getElementById("photo").checked = false;
+  document.getElementById("offer").checked = true;
+  document.getElementById("hasHeadline").checked = true;
+  document.getElementById("hasAbout").checked = true;
+  document.getElementById("recs").checked = true;
+  document.getElementById("generic").checked = true;
+  run();
+});
+</script>
+</body>
+</html>
